@@ -19,3 +19,17 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Keep gRPC classes for Firebase Firestore
+-keep class io.grpc.** { *; }
+-keep class io.grpc.internal.** { *; }
+-keep class io.grpc.InternalGlobalInterceptors { *; }
+-keepclassmembers class io.grpc.** { *; }
+-keepclassmembers class io.grpc.internal.** { *; }
+-dontwarn io.grpc.**
+
+# Keep Firebase classes
+-keep class com.google.firebase.** { *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**

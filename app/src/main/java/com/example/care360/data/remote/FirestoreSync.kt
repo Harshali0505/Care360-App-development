@@ -8,11 +8,27 @@ import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
 object FirestoreSync {
-    private fun dbOrNull(): FirebaseFirestore? = try {
-        FirebaseFirestore.getInstance()
-    } catch (t: Throwable) {
-        Log.w("FirestoreSync", "Failed to initialize Firestore", t)
-        null
+    @Volatile
+    private var firestoreInstance: FirebaseFirestore? = null
+    private val initLock = Any()
+    
+    private fun dbOrNull(): FirebaseFirestore? = synchronized(initLock) {
+        if (firestoreInstance != null) {
+            return firestoreInstance
+        }
+        
+        return try {
+            // Try to get Firestore instance with error handling
+            val instance = FirebaseFirestore.getInstance()
+            firestoreInstance = instance
+            instance
+        } catch (e: NoClassDefFoundError) {
+            Log.e("FirestoreSync", "gRPC classes not found - Firestore disabled", e)
+            null
+        } catch (t: Throwable) {
+            Log.w("FirestoreSync", "Failed to initialize Firestore", t)
+            null
+        }
     }
 
     // Vitals Sync

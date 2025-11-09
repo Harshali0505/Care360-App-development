@@ -1,0 +1,805 @@
+package com.example.care360.data.local;
+
+import android.database.Cursor;
+import android.os.CancellationSignal;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.room.CoroutinesRoom;
+import androidx.room.EntityDeletionOrUpdateAdapter;
+import androidx.room.EntityInsertionAdapter;
+import androidx.room.RoomDatabase;
+import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
+import androidx.room.util.CursorUtil;
+import androidx.room.util.DBUtil;
+import androidx.sqlite.db.SupportSQLiteStatement;
+import java.lang.Class;
+import java.lang.Double;
+import java.lang.Exception;
+import java.lang.Integer;
+import java.lang.Object;
+import java.lang.Override;
+import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.Callable;
+import javax.annotation.processing.Generated;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
+
+@Generated("androidx.room.RoomProcessor")
+@SuppressWarnings({"unchecked", "deprecation"})
+public final class VitalDao_Impl implements VitalDao {
+  private final RoomDatabase __db;
+
+  private final EntityInsertionAdapter<Vital> __insertionAdapterOfVital;
+
+  private final EntityDeletionOrUpdateAdapter<Vital> __deletionAdapterOfVital;
+
+  private final EntityDeletionOrUpdateAdapter<Vital> __updateAdapterOfVital;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteById;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteAll;
+
+  public VitalDao_Impl(@NonNull final RoomDatabase __db) {
+    this.__db = __db;
+    this.__insertionAdapterOfVital = new EntityInsertionAdapter<Vital>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "INSERT OR REPLACE INTO `vitals` (`id`,`userId`,`dateTime`,`bloodPressure`,`sugarLevel`,`heartRate`,`spo2`,`temperature`) VALUES (nullif(?, 0),?,?,?,?,?,?,?)";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final Vital entity) {
+        statement.bindLong(1, entity.getId());
+        statement.bindString(2, entity.getUserId());
+        statement.bindString(3, entity.getDateTime());
+        if (entity.getBloodPressure() == null) {
+          statement.bindNull(4);
+        } else {
+          statement.bindString(4, entity.getBloodPressure());
+        }
+        if (entity.getSugarLevel() == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindDouble(5, entity.getSugarLevel());
+        }
+        if (entity.getHeartRate() == null) {
+          statement.bindNull(6);
+        } else {
+          statement.bindLong(6, entity.getHeartRate());
+        }
+        if (entity.getSpo2() == null) {
+          statement.bindNull(7);
+        } else {
+          statement.bindLong(7, entity.getSpo2());
+        }
+        if (entity.getTemperature() == null) {
+          statement.bindNull(8);
+        } else {
+          statement.bindDouble(8, entity.getTemperature());
+        }
+      }
+    };
+    this.__deletionAdapterOfVital = new EntityDeletionOrUpdateAdapter<Vital>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "DELETE FROM `vitals` WHERE `id` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final Vital entity) {
+        statement.bindLong(1, entity.getId());
+      }
+    };
+    this.__updateAdapterOfVital = new EntityDeletionOrUpdateAdapter<Vital>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "UPDATE OR ABORT `vitals` SET `id` = ?,`userId` = ?,`dateTime` = ?,`bloodPressure` = ?,`sugarLevel` = ?,`heartRate` = ?,`spo2` = ?,`temperature` = ? WHERE `id` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final Vital entity) {
+        statement.bindLong(1, entity.getId());
+        statement.bindString(2, entity.getUserId());
+        statement.bindString(3, entity.getDateTime());
+        if (entity.getBloodPressure() == null) {
+          statement.bindNull(4);
+        } else {
+          statement.bindString(4, entity.getBloodPressure());
+        }
+        if (entity.getSugarLevel() == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindDouble(5, entity.getSugarLevel());
+        }
+        if (entity.getHeartRate() == null) {
+          statement.bindNull(6);
+        } else {
+          statement.bindLong(6, entity.getHeartRate());
+        }
+        if (entity.getSpo2() == null) {
+          statement.bindNull(7);
+        } else {
+          statement.bindLong(7, entity.getSpo2());
+        }
+        if (entity.getTemperature() == null) {
+          statement.bindNull(8);
+        } else {
+          statement.bindDouble(8, entity.getTemperature());
+        }
+        statement.bindLong(9, entity.getId());
+      }
+    };
+    this.__preparedStmtOfDeleteById = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM vitals WHERE id = ? AND userId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteAll = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM vitals WHERE userId = ?";
+        return _query;
+      }
+    };
+  }
+
+  @Override
+  public Object insert(final Vital vital, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __insertionAdapterOfVital.insert(vital);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object delete(final Vital vital, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __deletionAdapterOfVital.handle(vital);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object update(final Vital vital, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __updateAdapterOfVital.handle(vital);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteById(final long id, final String userId,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteById.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, id);
+        _argIndex = 2;
+        _stmt.bindString(_argIndex, userId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteById.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteAll(final String userId, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteAll.acquire();
+        int _argIndex = 1;
+        _stmt.bindString(_argIndex, userId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteAll.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Flow<List<Vital>> getAll(final String userId) {
+    final String _sql = "SELECT * FROM vitals WHERE userId = ? ORDER BY dateTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"vitals"}, new Callable<List<Vital>>() {
+      @Override
+      @NonNull
+      public List<Vital> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final List<Vital> _result = new ArrayList<Vital>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final Vital _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _item = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Object getById(final long id, final String userId,
+      final Continuation<? super Vital> $completion) {
+    final String _sql = "SELECT * FROM vitals WHERE id = ? AND userId = ?";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, id);
+    _argIndex = 2;
+    _statement.bindString(_argIndex, userId);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<Vital>() {
+      @Override
+      @Nullable
+      public Vital call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final Vital _result;
+          if (_cursor.moveToFirst()) {
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _result = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Flow<List<Vital>> getByDateRange(final String userId, final String startDate,
+      final String endDate) {
+    final String _sql = "SELECT * FROM vitals WHERE userId = ? AND dateTime BETWEEN ? AND ? ORDER BY dateTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 3);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindString(_argIndex, startDate);
+    _argIndex = 3;
+    _statement.bindString(_argIndex, endDate);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"vitals"}, new Callable<List<Vital>>() {
+      @Override
+      @NonNull
+      public List<Vital> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final List<Vital> _result = new ArrayList<Vital>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final Vital _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _item = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<Vital>> getByDate(final String userId, final String date) {
+    final String _sql = "SELECT * FROM vitals WHERE userId = ? AND dateTime LIKE ? || '%' ORDER BY dateTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindString(_argIndex, date);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"vitals"}, new Callable<List<Vital>>() {
+      @Override
+      @NonNull
+      public List<Vital> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final List<Vital> _result = new ArrayList<Vital>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final Vital _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _item = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<Vital>> getSugarLevels(final String userId) {
+    final String _sql = "SELECT * FROM vitals WHERE userId = ? AND sugarLevel IS NOT NULL ORDER BY dateTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"vitals"}, new Callable<List<Vital>>() {
+      @Override
+      @NonNull
+      public List<Vital> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final List<Vital> _result = new ArrayList<Vital>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final Vital _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _item = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<Vital>> getHeartRates(final String userId) {
+    final String _sql = "SELECT * FROM vitals WHERE userId = ? AND heartRate IS NOT NULL ORDER BY dateTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"vitals"}, new Callable<List<Vital>>() {
+      @Override
+      @NonNull
+      public List<Vital> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final List<Vital> _result = new ArrayList<Vital>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final Vital _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _item = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<Vital>> getBloodPressures(final String userId) {
+    final String _sql = "SELECT * FROM vitals WHERE userId = ? AND bloodPressure IS NOT NULL ORDER BY dateTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"vitals"}, new Callable<List<Vital>>() {
+      @Override
+      @NonNull
+      public List<Vital> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "dateTime");
+          final int _cursorIndexOfBloodPressure = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodPressure");
+          final int _cursorIndexOfSugarLevel = CursorUtil.getColumnIndexOrThrow(_cursor, "sugarLevel");
+          final int _cursorIndexOfHeartRate = CursorUtil.getColumnIndexOrThrow(_cursor, "heartRate");
+          final int _cursorIndexOfSpo2 = CursorUtil.getColumnIndexOrThrow(_cursor, "spo2");
+          final int _cursorIndexOfTemperature = CursorUtil.getColumnIndexOrThrow(_cursor, "temperature");
+          final List<Vital> _result = new ArrayList<Vital>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final Vital _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpDateTime;
+            _tmpDateTime = _cursor.getString(_cursorIndexOfDateTime);
+            final String _tmpBloodPressure;
+            if (_cursor.isNull(_cursorIndexOfBloodPressure)) {
+              _tmpBloodPressure = null;
+            } else {
+              _tmpBloodPressure = _cursor.getString(_cursorIndexOfBloodPressure);
+            }
+            final Double _tmpSugarLevel;
+            if (_cursor.isNull(_cursorIndexOfSugarLevel)) {
+              _tmpSugarLevel = null;
+            } else {
+              _tmpSugarLevel = _cursor.getDouble(_cursorIndexOfSugarLevel);
+            }
+            final Integer _tmpHeartRate;
+            if (_cursor.isNull(_cursorIndexOfHeartRate)) {
+              _tmpHeartRate = null;
+            } else {
+              _tmpHeartRate = _cursor.getInt(_cursorIndexOfHeartRate);
+            }
+            final Integer _tmpSpo2;
+            if (_cursor.isNull(_cursorIndexOfSpo2)) {
+              _tmpSpo2 = null;
+            } else {
+              _tmpSpo2 = _cursor.getInt(_cursorIndexOfSpo2);
+            }
+            final Double _tmpTemperature;
+            if (_cursor.isNull(_cursorIndexOfTemperature)) {
+              _tmpTemperature = null;
+            } else {
+              _tmpTemperature = _cursor.getDouble(_cursorIndexOfTemperature);
+            }
+            _item = new Vital(_tmpId,_tmpUserId,_tmpDateTime,_tmpBloodPressure,_tmpSugarLevel,_tmpHeartRate,_tmpSpo2,_tmpTemperature);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @NonNull
+  public static List<Class<?>> getRequiredConverters() {
+    return Collections.emptyList();
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "66905664625",
+    "project_id": "care360-35a04",
+    "storage_bucket": "care360-35a04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:66905664625:android:a6341fec1c6f7c79797fd0",
+        "android_client_info": {
+          "package_name": "com.example.care360"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "66905664625-4sp923aig1bijmuk9d4eotg6144cflig.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.care360",
+            "certificate_hash": "adacf3d6d4621e6dc539906b61244c91bac6beb9"
+          }
+        },
+        {
+          "client_id": "66905664625-cpb0m5hcqcns72k5pv6r03mtn7ckhgds.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1b_qUNjNl6Wh-zqjIOP-6ppjE5PeQ26A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "66905664625-cpb0m5hcqcns72k5pv6r03mtn7ckhgds.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

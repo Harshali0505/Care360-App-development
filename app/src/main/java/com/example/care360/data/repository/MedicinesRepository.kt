@@ -10,7 +10,7 @@ import javax.inject.Singleton
 class MedicinesRepository @Inject constructor(
     private val medicineDao: MedicineDao
 ) {
-    fun getAllMedicines(): Flow<List<Medicine>> = medicineDao.getAll()
+    fun getAllMedicines(userId: String): Flow<List<Medicine>> = medicineDao.getAll(userId)
     
     suspend fun insertMedicine(medicine: Medicine) = medicineDao.insert(medicine)
     
@@ -18,23 +18,24 @@ class MedicinesRepository @Inject constructor(
     
     suspend fun deleteMedicine(medicine: Medicine) = medicineDao.delete(medicine)
     
-    suspend fun deleteMedicineById(id: Long) = medicineDao.deleteById(id)
+    suspend fun deleteMedicineById(id: Long, userId: String) = medicineDao.deleteById(id, userId)
     
-    suspend fun getMedicineById(id: Long): Medicine? = medicineDao.getById(id)
+    suspend fun getMedicineById(id: Long, userId: String): Medicine? = medicineDao.getById(id, userId)
     
-    fun getMedicinesByDateRange(startDate: String, endDate: String): Flow<List<Medicine>> = 
-        medicineDao.getByDateRange(startDate, endDate)
+    fun getMedicinesByDateRange(userId: String, startDate: String, endDate: String): Flow<List<Medicine>> = 
+        medicineDao.getByDateRange(userId, startDate, endDate)
     
-    fun getMedicinesByDate(date: String): Flow<List<Medicine>> = 
-        medicineDao.getByDate(date)
+    fun getMedicinesByDate(userId: String, date: String): Flow<List<Medicine>> = 
+        medicineDao.getByDate(userId, date)
     
-    fun getCurrentMedicines(currentDate: String): Flow<List<Medicine>> = 
-        medicineDao.getCurrentMedicines(currentDate)
+    fun getCurrentMedicines(userId: String, currentDate: String): Flow<List<Medicine>> = 
+        medicineDao.getCurrentMedicines(userId, currentDate)
     
-    suspend fun deleteAllMedicines() = medicineDao.deleteAll()
+    suspend fun deleteAllMedicines(userId: String) = medicineDao.deleteAll(userId)
     
     // Helper function to create a new medicine
     fun createMedicine(
+        userId: String,
         medicineName: String,
         dosage: String,
         timeOfDay: String,
@@ -42,6 +43,7 @@ class MedicinesRepository @Inject constructor(
         endDate: String
     ): Medicine {
         return Medicine(
+            userId = userId,
             medicineName = medicineName,
             dosage = dosage,
             timeOfDay = timeOfDay,

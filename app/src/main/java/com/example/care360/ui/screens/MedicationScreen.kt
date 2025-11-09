@@ -3,6 +3,7 @@ package com.example.care360.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -15,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.example.care360.data.local.Medicine
 import com.example.care360.ui.vm.MedicinesViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -23,8 +26,11 @@ fun MedicationScreen() {
     val context = LocalContext.current
     val viewModel: MedicinesViewModel = viewModel { MedicinesViewModel(context.applicationContext as android.app.Application) }
     val medicines by viewModel.medicines.collectAsState()
+    val todayMedicinesTaken by viewModel.todayMedicinesTaken.collectAsState()
+    val scope = rememberCoroutineScope()
     var showAddDialog by remember { mutableStateOf(false) }
     var showEditDialog by remember { mutableStateOf(false) }
+    var showHistoryDialog by remember { mutableStateOf(false) }
     var selectedMedicine by remember { mutableStateOf<Medicine?>(null) }
     
     Column(
@@ -32,20 +38,14 @@ fun MedicationScreen() {
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Header
+        // Add Medicine Button
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.End
         ) {
-            Text(
-                text = "Medications",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
             Button(
                 onClick = { showAddDialog = true },
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.padding(bottom = 8.dp)
             ) {
                 Icon(Icons.Default.Add, contentDescription = "Add Medicine")
                 Spacer(Modifier.width(8.dp))
@@ -53,7 +53,7 @@ fun MedicationScreen() {
             }
         }
         
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(8.dp))
         
         // Today's Medications
         Card(
@@ -83,8 +83,43 @@ fun MedicationScreen() {
                     )
                 } else {
                     todayMedicines.forEach { medicine ->
+                        val status = remember { 
+                            mutableStateOf<String?>(null)
+                        }
+                        
+                        // Load status for this medicine from todayMedicinesTaken
+                        LaunchedEffect(medicine.id, medicine.timeOfDay, todayMedicinesTaken) {
+                            // First check from todayMedicinesTaken flow
+                            todayMedicinesTaken.firstOrNull { 
+                                it.medicineId == medicine.id && it.timeOfDay == medicine.timeOfDay 
+                            }?.status?.let { 
+                                status.value = it
+                            } ?: run {
+                                // If not found, check database
+                                scope.launch {
+                                    status.value = viewModel.getTodayMedicineStatus(medicine.id, medicine.timeOfDay)
+                                }
+                            }
+                        }
+                        
+                        // Also update if todayMedicinesTaken changes
+                        todayMedicinesTaken.firstOrNull { 
+                            it.medicineId == medicine.id && it.timeOfDay == medicine.timeOfDay 
+                        }?.status?.let { 
+                            status.value = it
+                        }
+                        
                         MedicineScheduleItem(
                             medicine = medicine,
+                            status = status.value,
+                            onTaken = { 
+                                viewModel.markMedicineTaken(medicine)
+                                status.value = "taken"
+                            },
+                            onMissed = { 
+                                viewModel.markMedicineMissed(medicine)
+                                status.value = "missed"
+                            },
                             onEdit = {
                                 selectedMedicine = medicine
                                 showEditDialog = true
@@ -170,19 +205,21 @@ private fun MedicineCard(
             Icon(
                 Icons.Default.Medication,
                 contentDescription = "Medicine",
-                modifier = Modifier.size(32.dp),
+                modifier = Modifier.size(36.dp),
                 tint = MaterialTheme.colorScheme.primary
             )
             
             Spacer(Modifier.width(16.dp))
             
             Column(
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
                     text = medicine.medicineName,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Dosage: ${medicine.dosage}",
@@ -190,7 +227,7 @@ private fun MedicineCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Time: ${medicine.timeOfDay}",
+                    text = "Time: ${medicine.timeOfDay.replaceFirstChar { it.uppercase() }}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -201,58 +238,171 @@ private fun MedicineCard(
                 )
             }
             
-            Row {
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit")
+            Spacer(Modifier.width(8.dp))
+            
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                IconButton(
+                    onClick = onEdit,
+                    modifier = Modifier.size(40.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Edit,
+                        contentDescription = "Edit",
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
                 }
-                IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete")
+                IconButton(
+                    onClick = onDelete,
+                    modifier = Modifier.size(40.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Delete,
+                        contentDescription = "Delete",
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         }
     }
 }
 
+/**
+ * Medicine Schedule Item with Taken/Missed buttons (Feature 4 Enhancement)
+ */
 @Composable
 private fun MedicineScheduleItem(
     medicine: Medicine,
+    status: String?,
+    onTaken: () -> Unit,
+    onMissed: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    Row(
+    Card(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            Icons.Default.Schedule,
-            contentDescription = "Schedule",
-            modifier = Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.primary
-        )
-        
-        Spacer(Modifier.width(12.dp))
-        
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = medicine.medicineName,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = "${medicine.dosage} - ${medicine.timeOfDay}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        
-        Row {
-            IconButton(onClick = onEdit) {
-                Icon(Icons.Default.Edit, contentDescription = "Edit", modifier = Modifier.size(20.dp))
+        shape = RoundedCornerShape(12.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = when(status) {
+                "taken" -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+                "missed" -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f)
+                else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
             }
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete", modifier = Modifier.size(20.dp))
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                Icons.Default.Schedule,
+                contentDescription = "Schedule",
+                modifier = Modifier.size(28.dp),
+                tint = MaterialTheme.colorScheme.primary
+            )
+            
+            Spacer(Modifier.width(16.dp))
+            
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = medicine.medicineName,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = "${medicine.dosage} - ${medicine.timeOfDay.replaceFirstChar { it.uppercase() }}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                status?.let {
+                    Text(
+                        text = "Status: ${it.replaceFirstChar { char -> char.uppercase() }}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = when(it) {
+                            "taken" -> MaterialTheme.colorScheme.primary
+                            "missed" -> MaterialTheme.colorScheme.error
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+            }
+            
+            // Taken/Missed buttons (Feature 4)
+            if (status == null) {
+                Spacer(Modifier.width(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Button(
+                        onClick = onTaken,
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary
+                        ),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.Check,
+                            contentDescription = "Taken",
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("Taken", style = MaterialTheme.typography.bodySmall)
+                    }
+                    
+                    OutlinedButton(
+                        onClick = onMissed,
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        ),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.Close,
+                            contentDescription = "Missed",
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("Missed", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            } else {
+                Spacer(Modifier.width(8.dp))
+            }
+            
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                IconButton(
+                    onClick = onEdit,
+                    modifier = Modifier.size(40.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Edit,
+                        contentDescription = "Edit",
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+                if (status == null) {
+                    IconButton(
+                        onClick = onDelete,
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = "Delete",
+                            modifier = Modifier.size(20.dp),
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
             }
         }
     }

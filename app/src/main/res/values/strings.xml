@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Care 360</string>
+    <!-- Replace this with the OAuth 2.0 Client ID for your app from Firebase Console → Project Settings → General → Your apps (Android) → Web client ID -->
+    <string name="default_web_client_id">66905664625-cpb0m5hcqcns72k5pv6r03mtn7ckhgds.apps.googleusercontent.com</string>
+    
+    <!-- Gemini AI API Key - Get from: https://aistudio.google.com/apikey -->
+    <!-- Replace YOUR_GEMINI_API_KEY with your actual API key -->
+    <string name="gemini_api_key" translatable="false">AIzaSyC3x393fp5UP2VVM3xuq0ylLf3svRjTKUU</string>
+    
+    <!-- NewsAPI Key - Get from: https://newsapi.org/register -->
+    <!-- Replace YOUR_NEWS_API_KEY with your actual API key -->
+    <string name="news_api_key"></string>
 </resources>

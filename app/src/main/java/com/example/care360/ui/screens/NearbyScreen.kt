@@ -1,54 +1,102 @@
 package com.example.care360.ui.screens
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.location.Location
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
-import com.google.android.gms.location.LocationServices
 
+/**
+ * EXPERIMENT 6 & 7: Google Maps Integration & GPS Location Tracking
+ * 
+ * Placeholder screen shown until Google Maps API key is configured
+ */
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NearbyScreen() {
-    val context = LocalContext.current
-    val fused = remember { LocationServices.getFusedLocationProviderClient(context) }
-    val lastLoc = remember { mutableStateOf<Location?>(null) }
-
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) {
-            fused.lastLocation.addOnSuccessListener { lastLoc.value = it }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Nearby Medical Facilities") },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            )
         }
-    }
-
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Text("Nearby Hospitals", style = MaterialTheme.typography.titleLarge)
-        Button(onClick = {
-            val perm = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
-            if (perm == PackageManager.PERMISSION_GRANTED) {
-                fused.lastLocation.addOnSuccessListener { lastLoc.value = it }
-            } else launcher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-        }) { Text("Get Location") }
-
-        Button(onClick = {
-            val loc = lastLoc.value
-            val q = if (loc != null) "${loc.latitude},${loc.longitude}" else "hospital"
-            val uri = Uri.parse("geo:0,0?q=$q(hospitals)")
-            context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri))
-        }) { Text("Open Nearby Hospitals") }
+    ) { padding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(24.dp)
+            ) {
+                Text(
+                    "📍 Maps Feature",
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    "To enable Maps and GPS features:",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Spacer(modifier = Modifier.height(24.dp))
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    )
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            "Step 1: Get Google Maps API Key",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("• Go to Google Cloud Console")
+                        Text("• Enable Maps SDK for Android")
+                        Text("• Create API key")
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            "Step 2: Add to AndroidManifest.xml",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("Replace YOUR_GOOGLE_MAPS_API_KEY")
+                        Text("with your actual key")
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            "Step 3: Test Features",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("• Find nearby hospitals & pharmacies")
+                        Text("• Get current location")
+                        Text("• Calculate distances")
+                    }
+                }
+                Spacer(modifier = Modifier.height(24.dp))
+                Text(
+                    "✅ Other features work without API key!",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    "Try Chatbot, ML Analysis & Notifications",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
     }
 }
 
-
+// Uncomment below and comment above once API key is configured:
+// @Composable
+// fun NearbyScreen() {
+//     MapsScreen()
+// }

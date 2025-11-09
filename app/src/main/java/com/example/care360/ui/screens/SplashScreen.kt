@@ -22,18 +22,53 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.care360.ui.navigation.Routes
 import kotlinx.coroutines.delay
-import com.google.firebase.FirebaseApp
+import com.example.care360.data.remote.FirebaseAuthRepo
+import com.example.care360.data.remote.FirestoreSync
+import com.example.care360.data.local.AppDatabase
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun SplashScreen(navController: NavController) {
     val visible = remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         visible.value = true
         delay(1600)
-        // Avoid crash if Firebase not set up; don't call Firebase here
-        navController.navigate(Routes.LOGIN) {
-            popUpTo(Routes.SPLASH) { inclusive = true }
+        val repo = runCatching { FirebaseAuthRepo() }.getOrNull()
+        val isLoggedIn = repo?.isLoggedIn() == true
+        if (isLoggedIn) {
+            // Pull user-specific data before entering the app
+            val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+            if (uid != null) {
+                val vitals = FirestoreSync.pullVitals(uid)
+                val meds = FirestoreSync.pullMedicines(uid)
+                val db = AppDatabase.getInstance(context)
+                // Update vitals with userId before inserting
+                vitals.forEach { vital ->
+                    db.vitalDao().insert(vital.copy(userId = uid))
+                }
+                // Update medicines with userId before inserting
+                meds.forEach { medicine ->
+                    db.medicineDao().insert(medicine.copy(userId = uid))
+                }
+                
+                // Check if profile is complete
+                val profile = db.userProfileDao().getByUserId(uid)
+                if (profile == null || profile.name.isBlank() || profile.age == null || profile.emergencyContact.isBlank()) {
+                    navController.navigate(Routes.PROFILE_COMPLETION) {
+                        popUpTo(Routes.SPLASH) { inclusive = true }
+                    }
+                    return@LaunchedEffect
+                }
+            }
+            navController.navigate(Routes.HOME) {
+                popUpTo(Routes.SPLASH) { inclusive = true }
+            }
+        } else {
+            navController.navigate(Routes.LOGIN) {
+                popUpTo(Routes.SPLASH) { inclusive = true }
+            }
         }
     }
 

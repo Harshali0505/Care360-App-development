@@ -1,7 +1,13 @@
 package com.example.care360.ui.screens
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -9,18 +15,45 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.care360.R
+import com.example.care360.data.news.HealthArticle
+import com.example.care360.data.news.HealthNewsService
 import com.example.care360.data.sync.SyncService
-import com.example.care360.data.sync.SyncStatus
-import com.example.care360.ui.vm.VitalsViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
+import okhttp3.OkHttpClient
 import kotlinx.coroutines.launch
 
 @Composable
 fun HealthInfoScreen() {
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showSyncDialog by remember { mutableStateOf(false) }
+    var healthArticles by remember { mutableStateOf<List<HealthArticle>>(emptyList()) }
+    var isLoadingNews by remember { mutableStateOf(false) }
+    
+    val okHttpClient = remember { OkHttpClient() }
+    val newsService = remember { HealthNewsService(okHttpClient) }
+    
+    // Load health news
+    LaunchedEffect(Unit) {
+        isLoadingNews = true
+        val apiKey = context.getString(R.string.news_api_key)
+        if (apiKey != "YOUR_NEWS_API_KEY" && apiKey.isNotEmpty()) {
+            try {
+                healthArticles = newsService.fetchHealthNews(apiKey, "us", 10)
+            } catch (e: Exception) {
+                // Use mock data if API fails
+                healthArticles = newsService.fetchHealthNews("invalid", "us", 10)
+            }
+        } else {
+            // Use mock data if no API key
+            healthArticles = newsService.fetchHealthNews("invalid", "us", 10)
+        }
+        isLoadingNews = false
+    }
     
     Column(
         modifier = Modifier
@@ -36,6 +69,78 @@ fun HealthInfoScreen() {
             modifier = Modifier.padding(bottom = 24.dp)
         )
         
+        // Health News Section
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "📰 Health News & Articles",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    IconButton(
+                        onClick = {
+                            scope.launch {
+                                isLoadingNews = true
+                                val apiKey = context.getString(R.string.news_api_key)
+                                healthArticles = if (apiKey != "YOUR_NEWS_API_KEY" && apiKey.isNotEmpty()) {
+                                    newsService.fetchHealthNews(apiKey, "us", 10)
+                                } else {
+                                    newsService.fetchHealthNews("invalid", "us", 10)
+                                }
+                                isLoadingNews = false
+                            }
+                        }
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                    }
+                }
+                
+                Spacer(Modifier.height(12.dp))
+                
+                if (isLoadingNews) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(32.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                } else if (healthArticles.isEmpty()) {
+                    Text(
+                        text = "No health news available at the moment. Please try again later.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(16.dp)
+                    )
+                } else {
+                    healthArticles.take(5).forEach { article ->
+                        HealthArticleCard(
+                            article = article,
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(article.url))
+                                context.startActivity(intent)
+                            }
+                        )
+                        Spacer(Modifier.height(12.dp))
+                    }
+                }
+            }
+        }
+        
+        Spacer(Modifier.height(16.dp))
+        
         // Sync Status Card
         SyncStatusCard(
             onSyncClick = { showSyncDialog = true }
@@ -46,7 +151,8 @@ fun HealthInfoScreen() {
         // Health Tips Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+            shape = RoundedCornerShape(16.dp)
         ) {
             Column(
                 modifier = Modifier.padding(16.dp)
@@ -93,7 +199,8 @@ fun HealthInfoScreen() {
         // App Features Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+            shape = RoundedCornerShape(16.dp)
         ) {
             Column(
                 modifier = Modifier.padding(16.dp)
@@ -110,8 +217,8 @@ fun HealthInfoScreen() {
                     "Medication Reminders" to "Never miss a dose",
                     "Health Charts" to "Visualize your data trends",
                     "Cloud Sync" to "Access data anywhere",
-                    "Offline Support" to "Works without internet",
-                    "Emergency Contacts" to "Quick access to help"
+                    "AI Chatbot" to "Get health advice powered by Gemini AI",
+                    "Health News" to "Stay updated with latest health articles"
                 )
                 
                 features.forEach { (title, description) ->
@@ -127,58 +234,6 @@ fun HealthInfoScreen() {
                             text = description,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-        
-        Spacer(Modifier.height(16.dp))
-        
-        // Technical Info Card
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp)
-            ) {
-                Text(
-                    text = "Technical Information",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 12.dp)
-                )
-                
-                Text(
-                    text = "This app demonstrates all 5 mobile development experiments:",
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                
-                val experiments = listOf(
-                    "1. UI Basics" to "Material Design 3 components and layouts",
-                    "2. Navigation" to "Multi-screen navigation with bottom bar",
-                    "3. Local Database" to "Room database for data persistence",
-                    "4. Firebase Sync" to "Cloud data synchronization",
-                    "5. Network Connectivity" to "Real-time network status monitoring"
-                )
-                
-                experiments.forEach { (number, description) ->
-                    Row(
-                        modifier = Modifier.padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = number,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = description,
-                            style = MaterialTheme.typography.bodySmall
                         )
                     }
                 }
@@ -201,12 +256,72 @@ fun HealthInfoScreen() {
 }
 
 @Composable
+private fun HealthArticleCard(
+    article: HealthArticle,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp)
+        ) {
+            Text(
+                text = article.title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+            
+            if (article.description.isNotEmpty()) {
+                Text(
+                    text = article.description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+            }
+            
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = article.source,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    text = "Read more →",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun SyncStatusCard(
     onSyncClick: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        shape = RoundedCornerShape(16.dp)
     ) {
         Column(
             modifier = Modifier.padding(16.dp)

@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2adccb21-a111-4d46-b7c5-317da209e161" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/88846" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/88916" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89558" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89560" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89562" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89564" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89566" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89568" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89570" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89572" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89574" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89576" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89578" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89580" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89582" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89584" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89586" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89588" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89590" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89592" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89594" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89596" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89598" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89600" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89602" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89604" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89606" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89608" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89610" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89612" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89614" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89616" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89618" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89620" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89622" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89624" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89626" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89628" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89630" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89632" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89634" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89636" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89638" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89640" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89642" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89644" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89646" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89648" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/89650" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/92880" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/92972" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/92978" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/92986" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93044" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93048" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93052" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93056" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93060" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93062" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93066" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93070" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93074" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93078" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93082" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93086" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93090" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93092" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93094" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93098" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93102" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93106" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93110" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93114" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93118" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93122" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93126" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93130" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93134" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93138" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93140" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93144" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93148" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93152" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93156" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93160" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93164" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93168" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93172" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93176" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93180" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93184" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93186" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93190" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93194" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93198" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93204" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93208" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93212" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93216" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93220" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93224" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93226" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93230" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93234" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93238" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93242" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93246" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93250" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93254" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93258" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93262" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93266" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93270" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93274" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93278" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93282" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93286" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93290" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93294" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93298" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93302" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93306" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93310" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93312" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93314" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93318" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93322" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93324" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93328" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93332" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93336" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93340" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93342" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93346" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93350" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93354" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93358" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93360" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93364" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93368" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93372" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93376" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93380" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93384" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93386" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93390" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93392" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93394" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93396" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93398" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93402" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93404" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93406" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93410" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93412" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93416" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93418" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93420" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93422" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93426" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93430" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93434" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93438" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93440" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93444" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93448" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93452" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93454" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93458" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93462" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93466" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93468" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93470" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93474" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93476" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93478" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93482" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93486" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93490" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93494" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93498" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93502" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93506" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93510" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93514" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93516" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93520" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93522" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93524" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93526" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93528" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93530" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93534" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93538" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93542" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93544" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93546" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93550" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93554" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93556" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93558" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93560" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93564" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93568" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93572" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93576" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93580" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93582" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93586" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93588" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93590" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93594" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93596" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93600" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93602" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93604" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93606" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93608" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93610" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93612" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93614" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93618" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93620" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93624" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93628" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93630" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93632" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93636" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93638" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93642" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93644" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93646" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93648" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.tmp.driveupload/93650" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/proguard-rules.pro" beforeDir="false" afterPath="$PROJECT_DIR$/app/proguard-rules.pro" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/Care360App.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/Care360App.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/local/AppDatabase.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/local/AppDatabase.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/local/Dao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/local/Dao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/local/Entities.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/local/Entities.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/remote/FirebaseAuthRepo.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/remote/FirebaseAuthRepo.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/remote/FirestoreSync.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/remote/FirestoreSync.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/repository/MedicinesRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/repository/MedicinesRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/repository/Repositories.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/repository/Repositories.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/repository/VitalsRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/repository/VitalsRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/sync/SyncService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/data/sync/SyncService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/google-services.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/notifications/ReminderReceiver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/notifications/ReminderReceiver.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/navigation/Routes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/navigation/Routes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/AuthScreens.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/AuthScreens.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/ChatbotScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/ChatbotScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/HealthInfoScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/HealthInfoScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/HomeScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/HomeScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/MedicationScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/MedicationScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/NearbyScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/NearbyScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/ProfileScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/ProfileScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/SosScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/SosScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/SplashScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/SplashScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/VitalsChart.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/VitalsChart.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/VitalsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/screens/VitalsScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/theme/Color.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/theme/Color.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/theme/Theme.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/theme/Theme.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/theme/Type.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/theme/Type.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/vm/MedicationViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/vm/MedicationViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/vm/ViewModels.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/care360/ui/vm/ViewModels.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/mipmap-anydpi/ic_launcher.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/libs.versions.toml" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/libs.versions.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/settings.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle.kts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=PhysicalDevice, isTemplate=false, identifier=serial=LJJZLZLNQ4MZHITO)]" />
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/app">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="care360" type="f1a62948:ProjectNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="care360" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="care360" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="other" type="c8890929:TasksNode$1" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="care360" type="f1a62948:ProjectNode" />
+                <item name="app" type="2d1252cf:ModuleNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="care360" type="f1a62948:ProjectNode" />
+                <item name="app" type="2d1252cf:ModuleNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="care360" type="f1a62948:ProjectNode" />
+                <item name="app" type="2d1252cf:ModuleNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="other" type="c8890929:TasksNode$1" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="32NKRE8pqJIDwfGYA9HTHVeIyVQ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Android App.app.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "PROJECT_TRUSTED_KEY": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "com.google.services.firebase.aqiPopupShown": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/Harshali g/AndroidStudioProjects/care3602",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.17",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "com.android.studio.ml.bot.mainConfigurable"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Harshali g\AndroidStudioProjects\care3602\app\src\main\java\com\example\care360" />
+    </key>
+    <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="com.example.care360" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="care360.app" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
+      <option name="CLEAR_APP_STORAGE" value="false" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+      <option name="MODE" value="default_activity" />
+      <option name="RESTORE_ENABLED" value="false" />
+      <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+      <option name="SELECTED_CLOUD_MATRIX_CONFIGURATION_ID" value="-1" />
+      <option name="SELECTED_CLOUD_MATRIX_PROJECT_ID" value="" />
+      <option name="DEBUGGER_TYPE" value="Auto" />
+      <Auto>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+        <option name="DEBUG_SANDBOX_SDK" value="false" />
+      </Auto>
+      <Hybrid>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+        <option name="DEBUG_SANDBOX_SDK" value="false" />
+      </Hybrid>
+      <Java>
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+        <option name="DEBUG_SANDBOX_SDK" value="false" />
+      </Java>
+      <Native>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+        <option name="DEBUG_SANDBOX_SDK" value="false" />
+      </Native>
+      <Profilers>
+        <option name="ADVANCED_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_CONFIGURATION_NAME" value="Java/Kotlin Method Sample (legacy)" />
+        <option name="STARTUP_NATIVE_MEMORY_PROFILING_ENABLED" value="false" />
+        <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
+      </Profilers>
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_ACTIVITY_VALIDATION" value="false" />
+      <method v="2">
+        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2adccb21-a111-4d46-b7c5-317da209e161" name="Changes" comment="" />
+      <created>1757255580080</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757255580080</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="play_dynamic_filters_status">
+    <option name="appIdToCheckInfo">
+      <map>
+        <entry key="com.example.care360">
+          <value>
+            <CheckInfo lastCheckTimestamp="1762621837326" />
+          </value>
+        </entry>
+        <entry key="com.example.care360.test">
+          <value>
+            <CheckInfo lastCheckTimestamp="1762621837324" />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.care360.data.local.Medicine
 import com.example.care360.data.repository.MedicinesRepository
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,13 +17,18 @@ class MedicationViewModel(
     private val _medicines = MutableStateFlow<List<Medicine>>(emptyList())
     val medicines: StateFlow<List<Medicine>> = _medicines.asStateFlow()
     
+    private fun getCurrentUserId(): String {
+        return FirebaseAuth.getInstance().currentUser?.uid ?: "default"
+    }
+    
     init {
         loadMedicines()
     }
     
     private fun loadMedicines() {
         viewModelScope.launch {
-            medicinesRepository.getAllMedicines().collect { medicinesList ->
+            val userId = getCurrentUserId()
+            medicinesRepository.getAllMedicines(userId).collect { medicinesList ->
                 _medicines.value = medicinesList
             }
         }
@@ -36,7 +42,9 @@ class MedicationViewModel(
         endDate: String
     ) {
         viewModelScope.launch {
+            val userId = getCurrentUserId()
             val medicine = Medicine(
+                userId = userId,
                 medicineName = name,
                 dosage = dosage,
                 timeOfDay = timeOfDay,
@@ -61,7 +69,8 @@ class MedicationViewModel(
     
     fun deleteMedicineById(id: Long) {
         viewModelScope.launch {
-            medicinesRepository.deleteMedicineById(id)
+            val userId = getCurrentUserId()
+            medicinesRepository.deleteMedicineById(id, userId)
         }
     }
 }

@@ -12,6 +12,7 @@ object Routes {
     const val LOGIN = "login"
     const val SIGNUP = "signup"
     const val SPLASH = "splash"
+    const val PROFILE_COMPLETION = "profile_completion"
 }
 
 

@@ -1,0 +1,351 @@
+package com.example.care360.data.local;
+
+import android.database.Cursor;
+import android.os.CancellationSignal;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.room.CoroutinesRoom;
+import androidx.room.EntityDeletionOrUpdateAdapter;
+import androidx.room.EntityInsertionAdapter;
+import androidx.room.RoomDatabase;
+import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
+import androidx.room.util.CursorUtil;
+import androidx.room.util.DBUtil;
+import androidx.sqlite.db.SupportSQLiteStatement;
+import java.lang.Class;
+import java.lang.Exception;
+import java.lang.Integer;
+import java.lang.Object;
+import java.lang.Override;
+import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.Callable;
+import javax.annotation.processing.Generated;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+
+@Generated("androidx.room.RoomProcessor")
+@SuppressWarnings({"unchecked", "deprecation"})
+public final class UserProfileDao_Impl implements UserProfileDao {
+  private final RoomDatabase __db;
+
+  private final EntityInsertionAdapter<UserProfile> __insertionAdapterOfUserProfile;
+
+  private final EntityDeletionOrUpdateAdapter<UserProfile> __updateAdapterOfUserProfile;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteByUserId;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteAll;
+
+  public UserProfileDao_Impl(@NonNull final RoomDatabase __db) {
+    this.__db = __db;
+    this.__insertionAdapterOfUserProfile = new EntityInsertionAdapter<UserProfile>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "INSERT OR REPLACE INTO `user_profile` (`userId`,`name`,`email`,`phone`,`age`,`dateOfBirth`,`bloodType`,`healthCondition`,`emergencyContact`,`emergencyContactPhone`,`height`,`weight`,`bmi`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final UserProfile entity) {
+        statement.bindString(1, entity.getUserId());
+        statement.bindString(2, entity.getName());
+        statement.bindString(3, entity.getEmail());
+        statement.bindString(4, entity.getPhone());
+        if (entity.getAge() == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindLong(5, entity.getAge());
+        }
+        statement.bindString(6, entity.getDateOfBirth());
+        statement.bindString(7, entity.getBloodType());
+        statement.bindString(8, entity.getHealthCondition());
+        statement.bindString(9, entity.getEmergencyContact());
+        statement.bindString(10, entity.getEmergencyContactPhone());
+        statement.bindString(11, entity.getHeight());
+        statement.bindString(12, entity.getWeight());
+        statement.bindString(13, entity.getBmi());
+      }
+    };
+    this.__updateAdapterOfUserProfile = new EntityDeletionOrUpdateAdapter<UserProfile>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "UPDATE OR ABORT `user_profile` SET `userId` = ?,`name` = ?,`email` = ?,`phone` = ?,`age` = ?,`dateOfBirth` = ?,`bloodType` = ?,`healthCondition` = ?,`emergencyContact` = ?,`emergencyContactPhone` = ?,`height` = ?,`weight` = ?,`bmi` = ? WHERE `userId` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final UserProfile entity) {
+        statement.bindString(1, entity.getUserId());
+        statement.bindString(2, entity.getName());
+        statement.bindString(3, entity.getEmail());
+        statement.bindString(4, entity.getPhone());
+        if (entity.getAge() == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindLong(5, entity.getAge());
+        }
+        statement.bindString(6, entity.getDateOfBirth());
+        statement.bindString(7, entity.getBloodType());
+        statement.bindString(8, entity.getHealthCondition());
+        statement.bindString(9, entity.getEmergencyContact());
+        statement.bindString(10, entity.getEmergencyContactPhone());
+        statement.bindString(11, entity.getHeight());
+        statement.bindString(12, entity.getWeight());
+        statement.bindString(13, entity.getBmi());
+        statement.bindString(14, entity.getUserId());
+      }
+    };
+    this.__preparedStmtOfDeleteByUserId = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM user_profile WHERE userId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteAll = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM user_profile";
+        return _query;
+      }
+    };
+  }
+
+  @Override
+  public Object insert(final UserProfile profile, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __insertionAdapterOfUserProfile.insert(profile);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object update(final UserProfile profile, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __updateAdapterOfUserProfile.handle(profile);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteByUserId(final String userId, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteByUserId.acquire();
+        int _argIndex = 1;
+        _stmt.bindString(_argIndex, userId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteByUserId.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteAll(final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteAll.acquire();
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteAll.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object getByUserId(final String userId,
+      final Continuation<? super UserProfile> $completion) {
+    final String _sql = "SELECT * FROM user_profile WHERE userId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<UserProfile>() {
+      @Override
+      @Nullable
+      public UserProfile call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
+          final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
+          final int _cursorIndexOfAge = CursorUtil.getColumnIndexOrThrow(_cursor, "age");
+          final int _cursorIndexOfDateOfBirth = CursorUtil.getColumnIndexOrThrow(_cursor, "dateOfBirth");
+          final int _cursorIndexOfBloodType = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodType");
+          final int _cursorIndexOfHealthCondition = CursorUtil.getColumnIndexOrThrow(_cursor, "healthCondition");
+          final int _cursorIndexOfEmergencyContact = CursorUtil.getColumnIndexOrThrow(_cursor, "emergencyContact");
+          final int _cursorIndexOfEmergencyContactPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "emergencyContactPhone");
+          final int _cursorIndexOfHeight = CursorUtil.getColumnIndexOrThrow(_cursor, "height");
+          final int _cursorIndexOfWeight = CursorUtil.getColumnIndexOrThrow(_cursor, "weight");
+          final int _cursorIndexOfBmi = CursorUtil.getColumnIndexOrThrow(_cursor, "bmi");
+          final UserProfile _result;
+          if (_cursor.moveToFirst()) {
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpName;
+            _tmpName = _cursor.getString(_cursorIndexOfName);
+            final String _tmpEmail;
+            _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
+            final String _tmpPhone;
+            _tmpPhone = _cursor.getString(_cursorIndexOfPhone);
+            final Integer _tmpAge;
+            if (_cursor.isNull(_cursorIndexOfAge)) {
+              _tmpAge = null;
+            } else {
+              _tmpAge = _cursor.getInt(_cursorIndexOfAge);
+            }
+            final String _tmpDateOfBirth;
+            _tmpDateOfBirth = _cursor.getString(_cursorIndexOfDateOfBirth);
+            final String _tmpBloodType;
+            _tmpBloodType = _cursor.getString(_cursorIndexOfBloodType);
+            final String _tmpHealthCondition;
+            _tmpHealthCondition = _cursor.getString(_cursorIndexOfHealthCondition);
+            final String _tmpEmergencyContact;
+            _tmpEmergencyContact = _cursor.getString(_cursorIndexOfEmergencyContact);
+            final String _tmpEmergencyContactPhone;
+            _tmpEmergencyContactPhone = _cursor.getString(_cursorIndexOfEmergencyContactPhone);
+            final String _tmpHeight;
+            _tmpHeight = _cursor.getString(_cursorIndexOfHeight);
+            final String _tmpWeight;
+            _tmpWeight = _cursor.getString(_cursorIndexOfWeight);
+            final String _tmpBmi;
+            _tmpBmi = _cursor.getString(_cursorIndexOfBmi);
+            _result = new UserProfile(_tmpUserId,_tmpName,_tmpEmail,_tmpPhone,_tmpAge,_tmpDateOfBirth,_tmpBloodType,_tmpHealthCondition,_tmpEmergencyContact,_tmpEmergencyContactPhone,_tmpHeight,_tmpWeight,_tmpBmi);
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object getDefault(final Continuation<? super UserProfile> $completion) {
+    final String _sql = "SELECT * FROM user_profile WHERE userId = 'default' LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<UserProfile>() {
+      @Override
+      @Nullable
+      public UserProfile call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
+          final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
+          final int _cursorIndexOfAge = CursorUtil.getColumnIndexOrThrow(_cursor, "age");
+          final int _cursorIndexOfDateOfBirth = CursorUtil.getColumnIndexOrThrow(_cursor, "dateOfBirth");
+          final int _cursorIndexOfBloodType = CursorUtil.getColumnIndexOrThrow(_cursor, "bloodType");
+          final int _cursorIndexOfHealthCondition = CursorUtil.getColumnIndexOrThrow(_cursor, "healthCondition");
+          final int _cursorIndexOfEmergencyContact = CursorUtil.getColumnIndexOrThrow(_cursor, "emergencyContact");
+          final int _cursorIndexOfEmergencyContactPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "emergencyContactPhone");
+          final int _cursorIndexOfHeight = CursorUtil.getColumnIndexOrThrow(_cursor, "height");
+          final int _cursorIndexOfWeight = CursorUtil.getColumnIndexOrThrow(_cursor, "weight");
+          final int _cursorIndexOfBmi = CursorUtil.getColumnIndexOrThrow(_cursor, "bmi");
+          final UserProfile _result;
+          if (_cursor.moveToFirst()) {
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final String _tmpName;
+            _tmpName = _cursor.getString(_cursorIndexOfName);
+            final String _tmpEmail;
+            _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
+            final String _tmpPhone;
+            _tmpPhone = _cursor.getString(_cursorIndexOfPhone);
+            final Integer _tmpAge;
+            if (_cursor.isNull(_cursorIndexOfAge)) {
+              _tmpAge = null;
+            } else {
+              _tmpAge = _cursor.getInt(_cursorIndexOfAge);
+            }
+            final String _tmpDateOfBirth;
+            _tmpDateOfBirth = _cursor.getString(_cursorIndexOfDateOfBirth);
+            final String _tmpBloodType;
+            _tmpBloodType = _cursor.getString(_cursorIndexOfBloodType);
+            final String _tmpHealthCondition;
+            _tmpHealthCondition = _cursor.getString(_cursorIndexOfHealthCondition);
+            final String _tmpEmergencyContact;
+            _tmpEmergencyContact = _cursor.getString(_cursorIndexOfEmergencyContact);
+            final String _tmpEmergencyContactPhone;
+            _tmpEmergencyContactPhone = _cursor.getString(_cursorIndexOfEmergencyContactPhone);
+            final String _tmpHeight;
+            _tmpHeight = _cursor.getString(_cursorIndexOfHeight);
+            final String _tmpWeight;
+            _tmpWeight = _cursor.getString(_cursorIndexOfWeight);
+            final String _tmpBmi;
+            _tmpBmi = _cursor.getString(_cursorIndexOfBmi);
+            _result = new UserProfile(_tmpUserId,_tmpName,_tmpEmail,_tmpPhone,_tmpAge,_tmpDateOfBirth,_tmpBloodType,_tmpHealthCondition,_tmpEmergencyContact,_tmpEmergencyContactPhone,_tmpHeight,_tmpWeight,_tmpBmi);
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @NonNull
+  public static List<Class<?>> getRequiredConverters() {
+    return Collections.emptyList();
+  }
+}

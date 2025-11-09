@@ -38,8 +38,8 @@ class SyncService @Inject constructor(
             _syncStatus.value = SyncStatus.SYNCING
             
             // Get local data
-            val localVitals = vitalsRepository.getAllVitals()
-            val localMedicines = medicinesRepository.getAllMedicines()
+            val localVitals = vitalsRepository.getAllVitals(userId)
+            val localMedicines = medicinesRepository.getAllMedicines(userId)
             
             // Convert Flow to List (in a real app, you'd handle this differently)
             val vitalsList = mutableListOf<Vital>()
@@ -56,12 +56,13 @@ class SyncService @Inject constructor(
             val remoteMedicines = FirestoreSync.pullMedicines(userId)
             
             // Update local database with remote data
+            // Ensure userId is set on pulled data
             remoteVitals.forEach { vital ->
-                vitalsRepository.insertVital(vital)
+                vitalsRepository.insertVital(vital.copy(userId = userId))
             }
             
             remoteMedicines.forEach { medicine ->
-                medicinesRepository.insertMedicine(medicine)
+                medicinesRepository.insertMedicine(medicine.copy(userId = userId))
             }
             
             _syncStatus.value = SyncStatus.SUCCESS

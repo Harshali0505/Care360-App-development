@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-permission android:name="android.permission.SEND_SMS" android:required="false" />
+    <!-- POST_NOTIFICATIONS requires API 33+, handled at runtime -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- SCHEDULE_EXACT_ALARM requires API 31+, handled at runtime -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Ensure compatibility with older Android versions -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+    
+    <!-- Experiment 6 & 7: Google Maps and Location -->
+    <!-- TODO: Replace with your actual Google Maps API key from Google Cloud Console -->
+    <meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="YOUR_GOOGLE_MAPS_API_KEY" />
 
     <application
+        android:name=".Care360App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -20,12 +35,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Care360">
         <uses-library android:name="org.apache.http.legacy" android:required="false" />
+        <!-- Notification Receivers -->
         <receiver android:name=".notifications.ReminderReceiver" />
         <receiver android:name=".notifications.MedicationReminderReceiver" />
+        <receiver android:name=".notifications.HealthCheckReceiver" />
         <activity
+
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.Care360">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

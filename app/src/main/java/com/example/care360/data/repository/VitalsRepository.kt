@@ -10,7 +10,7 @@ import javax.inject.Singleton
 class VitalsRepository @Inject constructor(
     private val vitalDao: VitalDao
 ) {
-    fun getAllVitals(): Flow<List<Vital>> = vitalDao.getAll()
+    fun getAllVitals(userId: String): Flow<List<Vital>> = vitalDao.getAll(userId)
     
     suspend fun insertVital(vital: Vital) = vitalDao.insert(vital)
     
@@ -18,26 +18,27 @@ class VitalsRepository @Inject constructor(
     
     suspend fun deleteVital(vital: Vital) = vitalDao.delete(vital)
     
-    suspend fun deleteVitalById(id: Long) = vitalDao.deleteById(id)
+    suspend fun deleteVitalById(id: Long, userId: String) = vitalDao.deleteById(id, userId)
     
-    suspend fun getVitalById(id: Long): Vital? = vitalDao.getById(id)
+    suspend fun getVitalById(id: Long, userId: String): Vital? = vitalDao.getById(id, userId)
     
-    fun getVitalsByDateRange(startDate: String, endDate: String): Flow<List<Vital>> = 
-        vitalDao.getByDateRange(startDate, endDate)
+    fun getVitalsByDateRange(userId: String, startDate: String, endDate: String): Flow<List<Vital>> = 
+        vitalDao.getByDateRange(userId, startDate, endDate)
     
-    fun getVitalsByDate(date: String): Flow<List<Vital>> = 
-        vitalDao.getByDate(date)
+    fun getVitalsByDate(userId: String, date: String): Flow<List<Vital>> = 
+        vitalDao.getByDate(userId, date)
     
-    fun getSugarLevels(): Flow<List<Vital>> = vitalDao.getSugarLevels()
+    fun getSugarLevels(userId: String): Flow<List<Vital>> = vitalDao.getSugarLevels(userId)
     
-    fun getHeartRates(): Flow<List<Vital>> = vitalDao.getHeartRates()
+    fun getHeartRates(userId: String): Flow<List<Vital>> = vitalDao.getHeartRates(userId)
     
-    fun getBloodPressures(): Flow<List<Vital>> = vitalDao.getBloodPressures()
+    fun getBloodPressures(userId: String): Flow<List<Vital>> = vitalDao.getBloodPressures(userId)
     
-    suspend fun deleteAllVitals() = vitalDao.deleteAll()
+    suspend fun deleteAllVitals(userId: String) = vitalDao.deleteAll(userId)
     
     // Helper function to create a new vital with current timestamp
     fun createVital(
+        userId: String,
         bloodPressure: String? = null,
         sugarLevel: Double? = null,
         heartRate: Int? = null,
@@ -45,6 +46,7 @@ class VitalsRepository @Inject constructor(
         temperature: Double? = null
     ): Vital {
         return Vital(
+            userId = userId,
             dateTime = Vital.getCurrentDateTime(),
             bloodPressure = bloodPressure,
             sugarLevel = sugarLevel,

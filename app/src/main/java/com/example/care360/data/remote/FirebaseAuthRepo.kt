@@ -1,6 +1,7 @@
 package com.example.care360.data.remote
 
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.tasks.await
 
 class FirebaseAuthRepo(private val auth: FirebaseAuth = FirebaseAuth.getInstance()) {
@@ -14,6 +15,11 @@ class FirebaseAuthRepo(private val auth: FirebaseAuth = FirebaseAuth.getInstance
 
     fun isLoggedIn(): Boolean = auth.currentUser != null
     fun signOut() = auth.signOut()
+
+    suspend fun signInWithGoogle(idToken: String): Result<Unit> = runCatching {
+        val credential = GoogleAuthProvider.getCredential(idToken, null)
+        auth.signInWithCredential(credential).await()
+    }
 }
 
 

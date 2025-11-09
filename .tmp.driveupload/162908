@@ -1,0 +1,670 @@
+package com.example.care360.data.local;
+
+import android.database.Cursor;
+import android.os.CancellationSignal;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.room.CoroutinesRoom;
+import androidx.room.EntityDeletionOrUpdateAdapter;
+import androidx.room.EntityInsertionAdapter;
+import androidx.room.RoomDatabase;
+import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
+import androidx.room.util.CursorUtil;
+import androidx.room.util.DBUtil;
+import androidx.sqlite.db.SupportSQLiteStatement;
+import java.lang.Class;
+import java.lang.Exception;
+import java.lang.Object;
+import java.lang.Override;
+import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.Callable;
+import javax.annotation.processing.Generated;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
+
+@Generated("androidx.room.RoomProcessor")
+@SuppressWarnings({"unchecked", "deprecation"})
+public final class MedicineTakenDao_Impl implements MedicineTakenDao {
+  private final RoomDatabase __db;
+
+  private final EntityInsertionAdapter<MedicineTaken> __insertionAdapterOfMedicineTaken;
+
+  private final EntityDeletionOrUpdateAdapter<MedicineTaken> __deletionAdapterOfMedicineTaken;
+
+  private final EntityDeletionOrUpdateAdapter<MedicineTaken> __updateAdapterOfMedicineTaken;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteById;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteByMedicineId;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteAll;
+
+  public MedicineTakenDao_Impl(@NonNull final RoomDatabase __db) {
+    this.__db = __db;
+    this.__insertionAdapterOfMedicineTaken = new EntityInsertionAdapter<MedicineTaken>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "INSERT OR REPLACE INTO `medicine_taken` (`id`,`userId`,`medicineId`,`medicineName`,`dosage`,`date`,`timeOfDay`,`status`,`takenDateTime`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?)";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final MedicineTaken entity) {
+        statement.bindLong(1, entity.getId());
+        statement.bindString(2, entity.getUserId());
+        statement.bindLong(3, entity.getMedicineId());
+        statement.bindString(4, entity.getMedicineName());
+        statement.bindString(5, entity.getDosage());
+        statement.bindString(6, entity.getDate());
+        statement.bindString(7, entity.getTimeOfDay());
+        statement.bindString(8, entity.getStatus());
+        if (entity.getTakenDateTime() == null) {
+          statement.bindNull(9);
+        } else {
+          statement.bindString(9, entity.getTakenDateTime());
+        }
+      }
+    };
+    this.__deletionAdapterOfMedicineTaken = new EntityDeletionOrUpdateAdapter<MedicineTaken>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "DELETE FROM `medicine_taken` WHERE `id` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final MedicineTaken entity) {
+        statement.bindLong(1, entity.getId());
+      }
+    };
+    this.__updateAdapterOfMedicineTaken = new EntityDeletionOrUpdateAdapter<MedicineTaken>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "UPDATE OR ABORT `medicine_taken` SET `id` = ?,`userId` = ?,`medicineId` = ?,`medicineName` = ?,`dosage` = ?,`date` = ?,`timeOfDay` = ?,`status` = ?,`takenDateTime` = ? WHERE `id` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final MedicineTaken entity) {
+        statement.bindLong(1, entity.getId());
+        statement.bindString(2, entity.getUserId());
+        statement.bindLong(3, entity.getMedicineId());
+        statement.bindString(4, entity.getMedicineName());
+        statement.bindString(5, entity.getDosage());
+        statement.bindString(6, entity.getDate());
+        statement.bindString(7, entity.getTimeOfDay());
+        statement.bindString(8, entity.getStatus());
+        if (entity.getTakenDateTime() == null) {
+          statement.bindNull(9);
+        } else {
+          statement.bindString(9, entity.getTakenDateTime());
+        }
+        statement.bindLong(10, entity.getId());
+      }
+    };
+    this.__preparedStmtOfDeleteById = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM medicine_taken WHERE id = ? AND userId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteByMedicineId = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM medicine_taken WHERE userId = ? AND medicineId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteAll = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM medicine_taken WHERE userId = ?";
+        return _query;
+      }
+    };
+  }
+
+  @Override
+  public Object insert(final MedicineTaken medicineTaken,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __insertionAdapterOfMedicineTaken.insert(medicineTaken);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object delete(final MedicineTaken medicineTaken,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __deletionAdapterOfMedicineTaken.handle(medicineTaken);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object update(final MedicineTaken medicineTaken,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        __db.beginTransaction();
+        try {
+          __updateAdapterOfMedicineTaken.handle(medicineTaken);
+          __db.setTransactionSuccessful();
+          return Unit.INSTANCE;
+        } finally {
+          __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteById(final long id, final String userId,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteById.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, id);
+        _argIndex = 2;
+        _stmt.bindString(_argIndex, userId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteById.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteByMedicineId(final String userId, final long medicineId,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteByMedicineId.acquire();
+        int _argIndex = 1;
+        _stmt.bindString(_argIndex, userId);
+        _argIndex = 2;
+        _stmt.bindLong(_argIndex, medicineId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteByMedicineId.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteAll(final String userId, final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteAll.acquire();
+        int _argIndex = 1;
+        _stmt.bindString(_argIndex, userId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteAll.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Flow<List<MedicineTaken>> getAll(final String userId) {
+    final String _sql = "SELECT * FROM medicine_taken WHERE userId = ? ORDER BY date DESC, timeOfDay DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"medicine_taken"}, new Callable<List<MedicineTaken>>() {
+      @Override
+      @NonNull
+      public List<MedicineTaken> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfMedicineId = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineId");
+          final int _cursorIndexOfMedicineName = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineName");
+          final int _cursorIndexOfDosage = CursorUtil.getColumnIndexOrThrow(_cursor, "dosage");
+          final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+          final int _cursorIndexOfTimeOfDay = CursorUtil.getColumnIndexOrThrow(_cursor, "timeOfDay");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfTakenDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "takenDateTime");
+          final List<MedicineTaken> _result = new ArrayList<MedicineTaken>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MedicineTaken _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final long _tmpMedicineId;
+            _tmpMedicineId = _cursor.getLong(_cursorIndexOfMedicineId);
+            final String _tmpMedicineName;
+            _tmpMedicineName = _cursor.getString(_cursorIndexOfMedicineName);
+            final String _tmpDosage;
+            _tmpDosage = _cursor.getString(_cursorIndexOfDosage);
+            final String _tmpDate;
+            _tmpDate = _cursor.getString(_cursorIndexOfDate);
+            final String _tmpTimeOfDay;
+            _tmpTimeOfDay = _cursor.getString(_cursorIndexOfTimeOfDay);
+            final String _tmpStatus;
+            _tmpStatus = _cursor.getString(_cursorIndexOfStatus);
+            final String _tmpTakenDateTime;
+            if (_cursor.isNull(_cursorIndexOfTakenDateTime)) {
+              _tmpTakenDateTime = null;
+            } else {
+              _tmpTakenDateTime = _cursor.getString(_cursorIndexOfTakenDateTime);
+            }
+            _item = new MedicineTaken(_tmpId,_tmpUserId,_tmpMedicineId,_tmpMedicineName,_tmpDosage,_tmpDate,_tmpTimeOfDay,_tmpStatus,_tmpTakenDateTime);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<MedicineTaken>> getByMedicineId(final String userId, final long medicineId) {
+    final String _sql = "SELECT * FROM medicine_taken WHERE userId = ? AND medicineId = ? ORDER BY date DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindLong(_argIndex, medicineId);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"medicine_taken"}, new Callable<List<MedicineTaken>>() {
+      @Override
+      @NonNull
+      public List<MedicineTaken> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfMedicineId = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineId");
+          final int _cursorIndexOfMedicineName = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineName");
+          final int _cursorIndexOfDosage = CursorUtil.getColumnIndexOrThrow(_cursor, "dosage");
+          final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+          final int _cursorIndexOfTimeOfDay = CursorUtil.getColumnIndexOrThrow(_cursor, "timeOfDay");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfTakenDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "takenDateTime");
+          final List<MedicineTaken> _result = new ArrayList<MedicineTaken>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MedicineTaken _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final long _tmpMedicineId;
+            _tmpMedicineId = _cursor.getLong(_cursorIndexOfMedicineId);
+            final String _tmpMedicineName;
+            _tmpMedicineName = _cursor.getString(_cursorIndexOfMedicineName);
+            final String _tmpDosage;
+            _tmpDosage = _cursor.getString(_cursorIndexOfDosage);
+            final String _tmpDate;
+            _tmpDate = _cursor.getString(_cursorIndexOfDate);
+            final String _tmpTimeOfDay;
+            _tmpTimeOfDay = _cursor.getString(_cursorIndexOfTimeOfDay);
+            final String _tmpStatus;
+            _tmpStatus = _cursor.getString(_cursorIndexOfStatus);
+            final String _tmpTakenDateTime;
+            if (_cursor.isNull(_cursorIndexOfTakenDateTime)) {
+              _tmpTakenDateTime = null;
+            } else {
+              _tmpTakenDateTime = _cursor.getString(_cursorIndexOfTakenDateTime);
+            }
+            _item = new MedicineTaken(_tmpId,_tmpUserId,_tmpMedicineId,_tmpMedicineName,_tmpDosage,_tmpDate,_tmpTimeOfDay,_tmpStatus,_tmpTakenDateTime);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<MedicineTaken>> getByDate(final String userId, final String date) {
+    final String _sql = "SELECT * FROM medicine_taken WHERE userId = ? AND date = ? ORDER BY timeOfDay DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindString(_argIndex, date);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"medicine_taken"}, new Callable<List<MedicineTaken>>() {
+      @Override
+      @NonNull
+      public List<MedicineTaken> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfMedicineId = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineId");
+          final int _cursorIndexOfMedicineName = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineName");
+          final int _cursorIndexOfDosage = CursorUtil.getColumnIndexOrThrow(_cursor, "dosage");
+          final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+          final int _cursorIndexOfTimeOfDay = CursorUtil.getColumnIndexOrThrow(_cursor, "timeOfDay");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfTakenDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "takenDateTime");
+          final List<MedicineTaken> _result = new ArrayList<MedicineTaken>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MedicineTaken _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final long _tmpMedicineId;
+            _tmpMedicineId = _cursor.getLong(_cursorIndexOfMedicineId);
+            final String _tmpMedicineName;
+            _tmpMedicineName = _cursor.getString(_cursorIndexOfMedicineName);
+            final String _tmpDosage;
+            _tmpDosage = _cursor.getString(_cursorIndexOfDosage);
+            final String _tmpDate;
+            _tmpDate = _cursor.getString(_cursorIndexOfDate);
+            final String _tmpTimeOfDay;
+            _tmpTimeOfDay = _cursor.getString(_cursorIndexOfTimeOfDay);
+            final String _tmpStatus;
+            _tmpStatus = _cursor.getString(_cursorIndexOfStatus);
+            final String _tmpTakenDateTime;
+            if (_cursor.isNull(_cursorIndexOfTakenDateTime)) {
+              _tmpTakenDateTime = null;
+            } else {
+              _tmpTakenDateTime = _cursor.getString(_cursorIndexOfTakenDateTime);
+            }
+            _item = new MedicineTaken(_tmpId,_tmpUserId,_tmpMedicineId,_tmpMedicineName,_tmpDosage,_tmpDate,_tmpTimeOfDay,_tmpStatus,_tmpTakenDateTime);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Flow<List<MedicineTaken>> getByDateRange(final String userId, final String startDate,
+      final String endDate) {
+    final String _sql = "SELECT * FROM medicine_taken WHERE userId = ? AND date BETWEEN ? AND ? ORDER BY date DESC, timeOfDay DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 3);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindString(_argIndex, startDate);
+    _argIndex = 3;
+    _statement.bindString(_argIndex, endDate);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"medicine_taken"}, new Callable<List<MedicineTaken>>() {
+      @Override
+      @NonNull
+      public List<MedicineTaken> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfMedicineId = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineId");
+          final int _cursorIndexOfMedicineName = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineName");
+          final int _cursorIndexOfDosage = CursorUtil.getColumnIndexOrThrow(_cursor, "dosage");
+          final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+          final int _cursorIndexOfTimeOfDay = CursorUtil.getColumnIndexOrThrow(_cursor, "timeOfDay");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfTakenDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "takenDateTime");
+          final List<MedicineTaken> _result = new ArrayList<MedicineTaken>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MedicineTaken _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final long _tmpMedicineId;
+            _tmpMedicineId = _cursor.getLong(_cursorIndexOfMedicineId);
+            final String _tmpMedicineName;
+            _tmpMedicineName = _cursor.getString(_cursorIndexOfMedicineName);
+            final String _tmpDosage;
+            _tmpDosage = _cursor.getString(_cursorIndexOfDosage);
+            final String _tmpDate;
+            _tmpDate = _cursor.getString(_cursorIndexOfDate);
+            final String _tmpTimeOfDay;
+            _tmpTimeOfDay = _cursor.getString(_cursorIndexOfTimeOfDay);
+            final String _tmpStatus;
+            _tmpStatus = _cursor.getString(_cursorIndexOfStatus);
+            final String _tmpTakenDateTime;
+            if (_cursor.isNull(_cursorIndexOfTakenDateTime)) {
+              _tmpTakenDateTime = null;
+            } else {
+              _tmpTakenDateTime = _cursor.getString(_cursorIndexOfTakenDateTime);
+            }
+            _item = new MedicineTaken(_tmpId,_tmpUserId,_tmpMedicineId,_tmpMedicineName,_tmpDosage,_tmpDate,_tmpTimeOfDay,_tmpStatus,_tmpTakenDateTime);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Object getByMedicineDateAndTime(final String userId, final long medicineId,
+      final String date, final String timeOfDay,
+      final Continuation<? super MedicineTaken> $completion) {
+    final String _sql = "SELECT * FROM medicine_taken WHERE userId = ? AND medicineId = ? AND date = ? AND timeOfDay = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 4);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindLong(_argIndex, medicineId);
+    _argIndex = 3;
+    _statement.bindString(_argIndex, date);
+    _argIndex = 4;
+    _statement.bindString(_argIndex, timeOfDay);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<MedicineTaken>() {
+      @Override
+      @Nullable
+      public MedicineTaken call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfMedicineId = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineId");
+          final int _cursorIndexOfMedicineName = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineName");
+          final int _cursorIndexOfDosage = CursorUtil.getColumnIndexOrThrow(_cursor, "dosage");
+          final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+          final int _cursorIndexOfTimeOfDay = CursorUtil.getColumnIndexOrThrow(_cursor, "timeOfDay");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfTakenDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "takenDateTime");
+          final MedicineTaken _result;
+          if (_cursor.moveToFirst()) {
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final long _tmpMedicineId;
+            _tmpMedicineId = _cursor.getLong(_cursorIndexOfMedicineId);
+            final String _tmpMedicineName;
+            _tmpMedicineName = _cursor.getString(_cursorIndexOfMedicineName);
+            final String _tmpDosage;
+            _tmpDosage = _cursor.getString(_cursorIndexOfDosage);
+            final String _tmpDate;
+            _tmpDate = _cursor.getString(_cursorIndexOfDate);
+            final String _tmpTimeOfDay;
+            _tmpTimeOfDay = _cursor.getString(_cursorIndexOfTimeOfDay);
+            final String _tmpStatus;
+            _tmpStatus = _cursor.getString(_cursorIndexOfStatus);
+            final String _tmpTakenDateTime;
+            if (_cursor.isNull(_cursorIndexOfTakenDateTime)) {
+              _tmpTakenDateTime = null;
+            } else {
+              _tmpTakenDateTime = _cursor.getString(_cursorIndexOfTakenDateTime);
+            }
+            _result = new MedicineTaken(_tmpId,_tmpUserId,_tmpMedicineId,_tmpMedicineName,_tmpDosage,_tmpDate,_tmpTimeOfDay,_tmpStatus,_tmpTakenDateTime);
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Flow<List<MedicineTaken>> getByStatus(final String userId, final String status) {
+    final String _sql = "SELECT * FROM medicine_taken WHERE userId = ? AND status = ? ORDER BY date DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    _argIndex = 2;
+    _statement.bindString(_argIndex, status);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"medicine_taken"}, new Callable<List<MedicineTaken>>() {
+      @Override
+      @NonNull
+      public List<MedicineTaken> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUserId = CursorUtil.getColumnIndexOrThrow(_cursor, "userId");
+          final int _cursorIndexOfMedicineId = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineId");
+          final int _cursorIndexOfMedicineName = CursorUtil.getColumnIndexOrThrow(_cursor, "medicineName");
+          final int _cursorIndexOfDosage = CursorUtil.getColumnIndexOrThrow(_cursor, "dosage");
+          final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+          final int _cursorIndexOfTimeOfDay = CursorUtil.getColumnIndexOrThrow(_cursor, "timeOfDay");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfTakenDateTime = CursorUtil.getColumnIndexOrThrow(_cursor, "takenDateTime");
+          final List<MedicineTaken> _result = new ArrayList<MedicineTaken>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MedicineTaken _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUserId;
+            _tmpUserId = _cursor.getString(_cursorIndexOfUserId);
+            final long _tmpMedicineId;
+            _tmpMedicineId = _cursor.getLong(_cursorIndexOfMedicineId);
+            final String _tmpMedicineName;
+            _tmpMedicineName = _cursor.getString(_cursorIndexOfMedicineName);
+            final String _tmpDosage;
+            _tmpDosage = _cursor.getString(_cursorIndexOfDosage);
+            final String _tmpDate;
+            _tmpDate = _cursor.getString(_cursorIndexOfDate);
+            final String _tmpTimeOfDay;
+            _tmpTimeOfDay = _cursor.getString(_cursorIndexOfTimeOfDay);
+            final String _tmpStatus;
+            _tmpStatus = _cursor.getString(_cursorIndexOfStatus);
+            final String _tmpTakenDateTime;
+            if (_cursor.isNull(_cursorIndexOfTakenDateTime)) {
+              _tmpTakenDateTime = null;
+            } else {
+              _tmpTakenDateTime = _cursor.getString(_cursorIndexOfTakenDateTime);
+            }
+            _item = new MedicineTaken(_tmpId,_tmpUserId,_tmpMedicineId,_tmpMedicineName,_tmpDosage,_tmpDate,_tmpTimeOfDay,_tmpStatus,_tmpTakenDateTime);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @NonNull
+  public static List<Class<?>> getRequiredConverters() {
+    return Collections.emptyList();
+  }
+}

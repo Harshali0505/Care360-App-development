@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -12,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.care360.data.local.Vital
@@ -45,21 +47,28 @@ fun SimpleHeartRateChart(data: List<Vital>) {
         var selectedTab by remember { mutableIntStateOf(0) }
         val tabs = listOf("Heart Rate", "Sugar Level", "Temperature")
         
-        LazyRow(
+        Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(tabs.size) { index ->
+            tabs.forEachIndexed { index, tab ->
                 FilterChip(
                     onClick = { selectedTab = index },
-                    label = { Text(tabs[index]) },
+                    label = { 
+                        Text(
+                            tab,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = if (selectedTab == index) FontWeight.SemiBold else FontWeight.Normal
+                        )
+                    },
                     selected = selectedTab == index,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(8.dp)
                 )
             }
         }
         
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         
         // Chart based on selected tab
         when (selectedTab) {
